@@ -612,3 +612,38 @@
     font-size: 22px;
   }
 }
+
+@media print {
+  .topbar,
+  .filters,
+  .btn {
+    display: none;
+  }
+  .main {
+    max-width: none;
+    padding: 0;
+  }
+  .panel {
+    border: none;
+    padding: 0;
+  }
+  .recharts-wrapper {
+    break-inside: avoid;
+  }
+  .table-wrap {
+    max-height: none;
+    overflow: visible;
+  }
+  .data-table thead th {
+    position: static;
+  }
+  .data-table tbody tr.row-selected {
+    print-color-adjust: exact;
+  }
+  .recharts-cartesian-grid line {
+    stroke: var(--border);
+  }
+  .recharts-reference-line line {
+    stroke: #000;
+  }
+}

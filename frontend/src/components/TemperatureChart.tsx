@@ -1,5 +1,6 @@
 import {
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ReferenceLine,
@@ -66,6 +67,7 @@ export function TemperatureChart({
           }}
           labelStyle={{ color: "#8a8d94" }}
         />
+        <Legend wrapperStyle={{ fontSize: 13 }} />
         {selected && (
           <ReferenceLine x={selected} stroke="#f2f3f5" strokeDasharray="3 3" />
         )}
