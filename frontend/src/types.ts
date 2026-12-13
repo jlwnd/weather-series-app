@@ -33,3 +33,12 @@ export type Measurement = {
   timestamp: string;
   sensorId?: number;
 };
+
+export type Rejection = {
+  id: number;
+  seriesId: number;
+  sensorId: number | null;
+  value: number;
+  reason: string;
+  createdAt: string;
+};

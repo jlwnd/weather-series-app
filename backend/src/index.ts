@@ -14,6 +14,7 @@ import authRoutes from "./routes/auth.ts";
 import seriesRoutes from "./routes/series.ts";
 import sensorsRoutes from "./routes/sensors.ts";
 import measurementsRoutes from "./routes/measurements.ts";
+import rejectionsRoutes from "./routes/rejections.ts";
 
 const app = Fastify({ logger: true });
 
@@ -48,6 +49,7 @@ await app.register(authRoutes);
 await app.register(seriesRoutes);
 await app.register(sensorsRoutes);
 await app.register(measurementsRoutes);
+await app.register(rejectionsRoutes);
 
 const frontendDist = fileURLToPath(
   new URL("../../frontend/dist", import.meta.url),

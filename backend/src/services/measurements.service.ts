@@ -5,6 +5,7 @@ import {
   type MeasurementFilter,
 } from "../repositories/measurements.repository.ts";
 import { seriesRepository } from "../repositories/series.repository.ts";
+import { rejectionsRepository } from "../repositories/rejections.repository.ts";
 import type { Measurement } from "../db/schema.ts";
 import type { MeasurementDto, MeasurementQueryDto } from "../dto/measurements.ts";
 
@@ -45,19 +46,24 @@ export const measurementsService = {
     value: number,
     timestamp?: string,
   ): Promise<MeasurementPublic> => {
-    let ts: Date;
-    if (timestamp !== undefined) {
-      ts = new Date(timestamp);
-      if (ts.getTime() > Date.now() + FUTURE_TOLERANCE_MS)
-        throw unprocessable("Timestamp is more than 5 minutes in the future");
-    } else {
-      ts = new Date();
-    }
-
     const series = await seriesRepository.findById(sensor.seriesId);
     if (!series) throw unprocessable("Series no longer exists");
+
+    const reject = async (reason: string) => {
+      await rejectionsRepository.insert({
+        seriesId: sensor.seriesId,
+        sensorId: sensor.id,
+        value,
+        reason,
+      });
+      return unprocessable(reason);
+    };
+
+    const ts = timestamp !== undefined ? new Date(timestamp) : new Date();
+    if (ts.getTime() > Date.now() + FUTURE_TOLERANCE_MS)
+      throw await reject("Timestamp is more than 5 minutes in the future");
     if (value < series.minValue || value > series.maxValue)
-      throw unprocessable(
+      throw await reject(
         `Value ${value} is outside the series range [${series.minValue}, ${series.maxValue}]`,
       );
 

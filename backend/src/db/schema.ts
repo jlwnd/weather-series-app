@@ -59,8 +59,24 @@ export const measurements = pgTable(
   (t) => [index("measurements_series_ts_idx").on(t.seriesId, t.timestamp)],
 );
 
+export const rejections = pgTable("rejections", {
+  id: serial("id").primaryKey(),
+  seriesId: integer("series_id")
+    .notNull()
+    .references(() => series.id, { onDelete: "cascade" }),
+  sensorId: integer("sensor_id").references(() => sensors.id, {
+    onDelete: "set null",
+  }),
+  value: doublePrecision("value").notNull(),
+  reason: text("reason").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export type Admin = typeof admins.$inferSelect;
 export type Session = typeof sessions.$inferSelect;
 export type Series = typeof series.$inferSelect;
 export type Sensor = typeof sensors.$inferSelect;
 export type Measurement = typeof measurements.$inferSelect;
+export type Rejection = typeof rejections.$inferSelect;
