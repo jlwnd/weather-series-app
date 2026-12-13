@@ -601,6 +601,29 @@
   font-size: 13px;
 }
 
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.log-table tbody tr {
+  cursor: default;
+}
+
+.log-table th + th {
+  text-align: left;
+}
+
+.log-table th:nth-child(4) {
+  text-align: right;
+}
+
+.log-table td:last-child {
+  white-space: normal;
+  min-width: 240px;
+}
+
 @media (max-width: 560px) {
   .topbar {
     padding: 12px 14px;

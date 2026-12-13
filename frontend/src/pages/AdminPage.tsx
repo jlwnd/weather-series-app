@@ -9,6 +9,7 @@ import type { SeriesInput } from "../types";
 import { Button } from "../components/ui/Button";
 import { SeriesCard } from "../components/admin/SeriesCard";
 import { SeriesForm } from "../components/admin/SeriesForm";
+import { RejectionLog } from "../components/admin/RejectionLog";
 
 function errMsg(e: unknown) {
   return e instanceof Error ? e.message : "Nieznany błąd";
@@ -83,6 +84,10 @@ export function AdminPage() {
 
       {series.isSuccess && series.data.length === 0 && !adding && (
         <p className="hint">Brak serii.</p>
+      )}
+
+      {series.isSuccess && (
+        <RejectionLog series={series.data} sensors={sensors.data ?? []} />
       )}
     </main>
   );

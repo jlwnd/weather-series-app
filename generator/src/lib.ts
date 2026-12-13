@@ -63,6 +63,13 @@ export async function postMeasurement(
   });
   if (res.status !== 201) {
     const text = await res.text();
-    throw new Error(`Rejected (${res.status}): ${text}`);
+    let reason = text;
+    try {
+      const problem = JSON.parse(text) as { title?: string; detail?: string };
+      reason = problem.detail ?? problem.title ?? text;
+    } catch {
+      // non-JSON body
+    }
+    throw new Error(`Rejected (${res.status}): ${reason}`);
   }
 }
