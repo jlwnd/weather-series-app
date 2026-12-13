@@ -544,10 +544,14 @@
 
 .series-edit {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr auto auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto auto;
   gap: 14px;
   align-items: end;
   padding: 16px;
+}
+
+.series-edit .field input:not([type="color"]) {
+  width: 100%;
 }
 
 .series-edit .form-actions {
@@ -633,6 +637,42 @@
   }
   h1 {
     font-size: 22px;
+  }
+
+  /* brand + nav on the first row, actions wrap below when they don't fit */
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .topbar-right {
+    display: contents;
+  }
+  .topbar-divider {
+    display: none;
+  }
+  .nav {
+    margin-left: auto;
+  }
+
+  .series-head,
+  .sensor-row {
+    flex-wrap: wrap;
+  }
+  .series-meta,
+  .sensor-date {
+    white-space: nowrap;
+  }
+  /* keep the action buttons together on their own row */
+  .series-head .spacer,
+  .sensor-row .spacer {
+    flex-basis: 100%;
+  }
+
+  .series-edit {
+    grid-template-columns: 1fr 1fr;
+  }
+  .series-edit .field:first-child {
+    grid-column: 1 / -1;
   }
 }
 
