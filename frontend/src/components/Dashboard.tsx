@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Printer } from "lucide-react";
 import { useSeries } from "../hooks/useSeries";
 import { useMeasurements } from "../hooks/useMeasurements";
 import { useLatestTimestamp } from "../hooks/useLatestTimestamp";
@@ -9,6 +10,7 @@ import { SeriesChips } from "./SeriesChips";
 import { TimeRangeControls } from "./TimeRangeControls";
 import { TemperatureChart } from "./TemperatureChart";
 import { TemperatureTable } from "./TemperatureTable";
+import { Button } from "./ui/Button";
 
 function errMsg(e: unknown) {
   return e instanceof Error ? e.message : "Nieznany błąd";
@@ -29,8 +31,14 @@ export function Dashboard() {
 
   return (
     <main className="main">
-      <div className="page-head">
+      <div className="page-head page-head-row">
         <h1>Temperatura w miastach</h1>
+        <Button
+          icon={<Printer size={15} aria-hidden="true" />}
+          onClick={() => window.print()}
+        >
+          Drukuj
+        </Button>
       </div>
 
       {series.isPending && <p className="hint">Ładowanie serii…</p>}

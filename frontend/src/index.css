@@ -62,3 +62,19 @@ button {
 a {
   color: var(--accent);
 }
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --surface-2: #f2f3f5;
+    --border: #d0d2d6;
+    --border-strong: #b0b3b8;
+    --text: #1a1b1e;
+    --text-dim: #4a4d54;
+    --text-strong: #000;
+    --accent-dim: #dde9f7;
+
+    color-scheme: light;
+  }
+}
