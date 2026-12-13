@@ -26,7 +26,7 @@ git push origin main
 
 1. Należy założyć konto w usłudze https://render.com i połączyć je z kontem GitHub.
 2. Po wybraniu opcji **New → Blueprint** i wskazaniu repozytorium `weather-series-app`
-   platforma odczytuje plik `render.yaml` i tworzy serwis `weather-series-app-backend`
+   platforma odczytuje plik `render.yaml` i tworzy serwis `weather-timeseries-app`
    (środowisko Node 24, katalog `rootDir: backend`).
 3. Zmienne środowiskowe należy skonfigurować ręcznie w zakładce **Environment**
    serwisu - nie są one zadeklarowane w pliku `render.yaml`, w związku z czym platforma
